@@ -27,20 +27,53 @@ Abaixo da media da turma', '9.5': 'Aprovado e Acima da media da turma', '4.0': '
 
 
 function processarNotas(notasString){
-
-    return notasNumericas
+    const numsString = notasString.split(", ");
+    const notasFloat = []
+    for (let i = 0; i < numsString.length; i++) {
+        notasFloat[i] = parseFloat(numsString[i]);
+    }
+    const notasNumericas = notasFloat;
+    return notasNumericas;
 }
 
 function calcularMediaNotas(notasString){
-
-    return mediaTurma
+    let notas = processarNotas(notasString);
+    let total = 0;
+    for (let i = 0; i < notas.length; i++) {
+        total = total + notas[i];
+    }
+    const mediaTurma = total/notas.length;
+    return mediaTurma;
 }
 
 function mostrarSituacaoAluno(notasString){
+    let notas = processarNotas(notasString);
+    const media = calcularMediaNotas(notasString);
+    const aprovacao = [];
+    const descricao = [];
+    for (let i = 0; i < notas.length; i++) {
+        if(notas[i] < 5.0){
+            aprovacao[i] = "Reprovado";
+        } else {
+            aprovacao[i] = "Aprovado";
+        }
+        if(notas[i] > media){
+            descricao[i] = "Acima";
+        } else if(notas[i] < media) {
+            descricao[i] = "Abaixo";
+        } else {
+            descricao[i] = "Com a nota";
+        }
+    }
+        let situacaoAlunoArray = [];
+        for (let i = 0; i < notas.length; i++) {
+            situacaoAlunoArray[i] = {[notas[i]] : aprovacao[i]+" e "+descricao[i]+" da media da turma"}
+        }
+        const situacaoAluno = Object.assign({}, ...situacaoAlunoArray);
 
-    console.log(situacaoAluno)
-}
+    console.log(situacaoAluno);
+    }
+    
 
-
-//Ao terminar remova o comentario da linha abaixo para que a funcao principal seja chamada e utilize node atividade.js no terminal
-//mostrarSituacaoAluno()
+let notasString = "7.5, 8.0, 6.2, 9.5, 4.0";
+    mostrarSituacaoAluno(notasString);

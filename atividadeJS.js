@@ -1,46 +1,67 @@
-/* 
-EJCM TT 26.1 - Exercicio JS
-Seu trabalho e criar um pequeno programa que deve processar as notas dos alunos, calcular a media da turma e determinar a situacao de 
-cada aluno. Para isso preencha o conteudo das funcoes: processarNotas(), calcularMediaNotas(), mostrarSituacaoAluno()
-
-Abaixo ha um template e instrucoes das funcoes para que voces preencham
-
-
-
-
-A funcao processarNotas() ira receber uma String notasString e mostrar um array de numeros notasNumericas
-
-A funcao calcularMediaNotas() ira receber uma String notasString e ira retornar um numero mediaTurma
-
-A funcao mostrarSituacaoAluno() ira receber uma String notasString e ira mostrar no terminal um Object situacaoAluno onde a Key devera 
-ser a nota do aluno e o Value devera ser uma String "Aprovado e Acima da media da turma", "Reprovado e Acima da media da turma", 
-"Aprovado e Abaixo da media da turma" ou "Reprovado e Abaixo da media da turma". Alunos com nota igual ou maior que 5.0 estarao 
-Aprovados
-
-
-
-Exemplo: para let notasString = "7.5, 8.0, 6.2, 9.5, 4.0";
-o console deve mostrar { '7.5': 'Aprovado e Acima da media da turma', '8.0': 'Aprovado e Acima da media da turma', '6.2': 'Aprovado e 
-Abaixo da media da turma', '9.5': 'Aprovado e Acima da media da turma', '4.0': 'Reprovado e Abaixo da media da turma' }
-*/
-
-
-
 function processarNotas(notasString){
+    let notasNumericas = [];
+    let count = 0;
+    let index = 0;
 
-    return notasNumericas
+    // While que converte o notasString em valores float
+    while (index < notasString.length) {
+        // Usa o substring pulando de 5 em 5 no index para sempre começar no proximo numero que sera convertido
+        notasNumericas[count] = parseFloat(notasString.substring(index))
+        count ++;
+        index += 5;
+    }
+    
+    return notasNumericas;
 }
 
 function calcularMediaNotas(notasString){
+    let notasNumericas =  processarNotas(notasString);
+    let valorTotal = 0;
 
-    return mediaTurma
+    //For para conseguir o valor total de todas as notas
+    for (let index = 0; index < notasNumericas.length; index++) {
+        valorTotal += notasNumericas[index];
+    }
+    
+    // Calculo da media da turma
+    mediaTurma = valorTotal/notasNumericas.length;
+
+    return mediaTurma;
 }
 
 function mostrarSituacaoAluno(notasString){
+    // Chama o processar notas para conseguir os valores numericos passados
+    let notasNumericas = processarNotas(notasString);
 
-    console.log(situacaoAluno)
+    // Chama calcular media para conseguir a media da turma
+    let mediaTurma = calcularMediaNotas(notasString);
+    
+    let situacaoAluno = {};
+
+    // For que definira se o aluno ta aprovado ou reprovado e se esta abaixo ou acima da media 
+    for (let index = 0; index < notasNumericas.length; index++) {
+
+        // Se tiver aprovado e abaixo da media
+        if (notasNumericas[index] >= 5 && notasNumericas[index] < mediaTurma) {
+            situacaoAluno[notasNumericas[index]] = "Aprovado e Abaixo da media da turma";
+        } 
+        // Se tiver aprovado e acima da media
+        else if (notasNumericas[index] >= 5 && notasNumericas[index] > mediaTurma) {
+            situacaoAluno[notasNumericas[index]] = "Aprovado e Acima da media da turma" ;   
+        }
+        // Se tiver reprovado e acima da media
+        else if (notasNumericas[index] <= 5 && notasNumericas[index] > mediaTurma) {
+            situacaoAluno[notasNumericas[index]] = "Reprovado e Acima da media da turma";   
+        }
+        // Se tiver reprovado e abaixo da media
+        else {
+            situacaoAluno[notasNumericas[index]] = "Reprovado e Abaixo da media da turma";  
+        }
+    }
+
+    console.log(situacaoAluno);
 }
 
+let notasString = "7.5, 8.0, 6.2, 9.5, 4.0";
 
-//Ao terminar remova o comentario da linha abaixo para que a funcao principal seja chamada e utilize node atividade.js no terminal
-//mostrarSituacaoAluno()
+mostrarSituacaoAluno(notasString);
